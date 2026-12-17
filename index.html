@@ -54,11 +54,11 @@
 </g><text x="212" y="117" fill="currentColor" font-size="9">Joint axis</text>
 </svg></div></div></div>
 <section id="video" class="wrap">
-<video controls muted playsinline loop preload="none" poster="assets/demo.jpg" src="assets/demo.mp4" aria-label="ArtVLA narrated project video"></video>
+<video controls playsinline loop preload="none" poster="assets/demo.jpg" src="assets/demo.mp4" aria-label="ArtVLA narrated project video"></video>
 <div><div class="eyebrow">Project video</div><h2>How do robots manipulate articulated objects?</h2>
 <p>A robot needs to know what to manipulate, how it moves, and how it moves over time.</p>
 <p class="takeaway">ArtVLA uses the geometry of the joint to <strong>plan the gripper’s path</strong>. As an oven door swings open, the gripper follows the handle outward and down.</p>
-<p class="hint">Unmute for narration.</p></div></section>
+</div></section>
 <section class="wrap" id="method">
 <div class="eyebrow">Method</div><h2>How ArtVLA plans a movement</h2>
 <div class="process">
@@ -71,15 +71,15 @@
 <h3>What the robot learns to track</h3>
 <p>These simulation annotations show the training targets. Green marks the object, blue the moving part and red the handle. The arrows show local opening directions. The diagrams below illustrate the handle’s path over a wider range of motion.</p>
 <div class="targets"><figure><figcaption>Cabinet door · side hinge</figcaption><img src="assets/targets/cabinet.png" loading="lazy" width="512" height="512" alt="Cabinet door · side hinge, Observation"><img src="assets/targets/cabinet_open_gt.png" loading="lazy" width="512" height="512" alt="Cabinet door · side hinge, Training target"><div class="path-note">
-<svg viewBox="0 0 94 72" role="img" aria-label="Cabinet door viewed from above, swinging out from a side hinge.">
+<svg viewBox="0 0 94 72" role="img" aria-label="Cabinet door viewed from above, swinging counterclockwise around the right hinge.">
 <defs><marker id="tip-cabinet" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6945cb"/></marker></defs>
 <path class="body" d="M12 13V5H82V13Z"/>
-<path class="shut" d="M20 15H76"/>
-<path class="open" d="M20 15L48 63.5"/>
-<path class="track" marker-end="url(#tip-cabinet)" d="M76 15A56 56 0 0 1 48 63.5"/>
-<circle class="pivot" cx="20" cy="15" r="4"/>
+<path class="shut" d="M74 15H18"/>
+<path class="open" d="M74 15L46 63.5"/>
+<path class="track" marker-end="url(#tip-cabinet)" d="M18 15A56 56 0 0 0 46 63.5"/>
+<circle class="pivot" cx="74" cy="15" r="4"/>
 </svg>
-<div><b>Top view</b>The door swings sideways.</div></div></figure><figure><figcaption>Oven door · bottom hinge</figcaption><img src="assets/targets/oven.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Observation"><img src="assets/targets/oven_open_gt.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Training target"><div class="path-note">
+<div><b>Top view</b>The door swings counterclockwise.</div></div></figure><figure><figcaption>Oven door · bottom hinge</figcaption><img src="assets/targets/oven.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Observation"><img src="assets/targets/oven_open_gt.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Training target"><div class="path-note">
 <svg viewBox="0 0 94 72" role="img" aria-label="Oven door in side view. The handle arcs outward and downward around a fixed bottom hinge.">
 <defs><marker id="tip-oven" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6945cb"/></marker></defs>
 <path class="body" d="M4 5H23V65H4Z"/>
