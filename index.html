@@ -55,9 +55,9 @@
 </svg></div></div></div>
 <section id="video" class="wrap">
 <video controls muted playsinline loop preload="none" poster="assets/demo.jpg" src="assets/demo.mp4" aria-label="ArtVLA narrated project video"></video>
-<div><div class="eyebrow">Project video · 2:27</div><h2>How should the gripper move?</h2>
-<p>Pulling a drawer requires a straight path. Opening a hinged door requires an arc. ArtVLA predicts how the part will move and plans the gripper’s path around that motion.</p>
-<p class="takeaway">Across two simulation benchmarks, ArtVLA improves success by <strong>about 14 percentage points</strong> over OFT.</p>
+<div><div class="eyebrow">Project video</div><h2>How do robots manipulate articulated objects?</h2>
+<p>A robot needs to know what to manipulate, how it moves, and how it moves over time.</p>
+<p class="takeaway">ArtVLA uses the geometry of the joint to <strong>plan the gripper’s path</strong>. As an oven door swings open, the gripper follows the handle outward and down.</p>
 <p class="hint">Unmute for narration.</p></div></section>
 <section class="wrap" id="method">
 <div class="eyebrow">Method</div><h2>How ArtVLA plans a movement</h2>
@@ -69,8 +69,35 @@
 </div><a class="diagram" href="assets/method.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/method.png" alt="ArtVLA model architecture and attention structure. Open full-size figure." width="2100" height="901">View full-size figure ↗</a>
 </div>
 <h3>What the robot learns to track</h3>
-<p>These simulation annotations show the training targets. Green marks the object, blue the moving part and red the handle. Arrows trace the opening direction.</p>
-<div class="targets"><figure><figcaption>Cabinet door · side hinge</figcaption><img src="assets/targets/cabinet.png" loading="lazy" width="512" height="512" alt="Cabinet door · side hinge, Observation"><img src="assets/targets/cabinet_open_gt.png" loading="lazy" width="512" height="512" alt="Cabinet door · side hinge, Training target"></figure><figure><figcaption>Oven door · bottom hinge</figcaption><img src="assets/targets/oven.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Observation"><img src="assets/targets/oven_open_gt.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Training target"></figure><figure><figcaption>Fridge drawer · sliding joint</figcaption><img src="assets/targets/drawer.png" loading="lazy" width="512" height="512" alt="Fridge drawer · sliding joint, Observation"><img src="assets/targets/drawer_open_gt.png" loading="lazy" width="512" height="512" alt="Fridge drawer · sliding joint, Training target"></figure></div></section>
+<p>These simulation annotations show the training targets. Green marks the object, blue the moving part and red the handle. The arrows show local opening directions. The diagrams below illustrate the handle’s path over a wider range of motion.</p>
+<div class="targets"><figure><figcaption>Cabinet door · side hinge</figcaption><img src="assets/targets/cabinet.png" loading="lazy" width="512" height="512" alt="Cabinet door · side hinge, Observation"><img src="assets/targets/cabinet_open_gt.png" loading="lazy" width="512" height="512" alt="Cabinet door · side hinge, Training target"><div class="path-note">
+<svg viewBox="0 0 94 72" role="img" aria-label="Cabinet door viewed from above, swinging out from a side hinge.">
+<defs><marker id="tip-cabinet" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6945cb"/></marker></defs>
+<path class="body" d="M12 13V5H82V13Z"/>
+<path class="shut" d="M20 15H76"/>
+<path class="open" d="M20 15L48 63.5"/>
+<path class="track" marker-end="url(#tip-cabinet)" d="M76 15A56 56 0 0 1 48 63.5"/>
+<circle class="pivot" cx="20" cy="15" r="4"/>
+</svg>
+<div><b>Top view</b>The door swings sideways.</div></div></figure><figure><figcaption>Oven door · bottom hinge</figcaption><img src="assets/targets/oven.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Observation"><img src="assets/targets/oven_open_gt.png" loading="lazy" width="512" height="512" alt="Oven door · bottom hinge, Training target"><div class="path-note">
+<svg viewBox="0 0 94 72" role="img" aria-label="Oven door in side view. The handle arcs outward and downward around a fixed bottom hinge.">
+<defs><marker id="tip-oven" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6945cb"/></marker></defs>
+<path class="body" d="M4 5H23V65H4Z"/>
+<path class="shut" d="M26 62V6"/>
+<path class="open" d="M26 62L74.5 34"/>
+<path class="track" marker-end="url(#tip-oven)" d="M26 6A56 56 0 0 1 74.5 34"/>
+<circle class="pivot" cx="26" cy="62" r="4"/>
+</svg>
+<div><b>Side view</b>The door swings out and down.</div></div></figure><figure><figcaption>Fridge drawer · sliding joint</figcaption><img src="assets/targets/drawer.png" loading="lazy" width="512" height="512" alt="Fridge drawer · sliding joint, Observation"><img src="assets/targets/drawer_open_gt.png" loading="lazy" width="512" height="512" alt="Fridge drawer · sliding joint, Training target"><div class="path-note">
+<svg viewBox="0 0 94 72" role="img" aria-label="Fridge drawer in side view. The handle moves straight out along a rail.">
+<defs><marker id="tip-drawer" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6945cb"/></marker></defs>
+<path class="body" d="M4 16H40V57H4Z"/>
+<path class="shut" d="M42 21V53"/>
+<path class="open" d="M80 21V53"/>
+<path class="track" marker-end="url(#tip-drawer)" d="M42 27H80"/>
+<path d="M16 48H74" stroke="#a29bb7" stroke-width="2"/>
+</svg>
+<div><b>Side view</b>The drawer slides straight out.</div></div></figure></div></section>
 <section id="demos" class="wrap"><div class="eyebrow">Policy evaluation</div>
 <div class="row"><h2>ArtVLA and OFT in simulation</h2><button class="btn motion">Pause clips</button></div>
 <p>Four selected trials show where OFT loses the handle or misses the required motion, alongside successful ArtVLA rollouts.</p>
